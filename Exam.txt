@@ -1,0 +1,2045 @@
+. Reverse a string without using reverse().
+
+Answer: For input Java, the output is avaJ.
+
+public class ReverseString {
+
+    public static void main(String[] args) {
+
+        String str = "Java";
+
+        String reversed = "";
+
+ 
+
+        for (int i = str.length() - 1; i >= 0; i--) {
+
+            reversed = reversed + str.charAt(i);
+
+        }
+
+ 
+
+        System.out.println(reversed);
+
+    }
+
+}
+
+Explanation: Start from the last character and append each character to a new string.
+
+2. Check whether a string is a palindrome.
+
+Answer: For input "madam", the output is Palindrome.
+
+public class StringPalindrome {
+
+    public static void main(String[] args) {
+
+        String str = "madam";
+
+        String reversed = "";
+
+ 
+
+        for (int i = str.length() - 1; i >= 0; i--) {
+
+            reversed = reversed + str.charAt(i);
+
+        }
+
+ 
+
+        if (str.equals(reversed)) {
+
+            System.out.println("Palindrome");
+
+        } else {
+
+            System.out.println("Not Palindrome");
+
+        }
+
+    }
+
+}
+
+Explanation: A palindrome reads the same forward and backward. Use equals() to compare string contents.
+
+3. Count vowels and consonants in a string.
+
+Answer: For input "Java Programming", count letters only; spaces are ignored.
+
+public class VowelConsonantCount {
+
+    public static void main(String[] args) {
+
+        String str = "Java Programming".toLowerCase();
+
+        int vowels = 0;
+
+        int consonants = 0;
+
+ 
+
+        for (int i = 0; i < str.length(); i++) {
+
+            char ch = str.charAt(i);
+
+ 
+
+            if (ch >= 'a' && ch <= 'z') {
+
+                if (ch == 'a' || ch == 'e' || ch == 'i'
+
+                        || ch == 'o' || ch == 'u') {
+
+                    vowels++;
+
+                } else {
+
+                    consonants++;
+
+                }
+
+            }
+
+        }
+
+ 
+
+        System.out.println("Vowels: " + vowels);
+
+        System.out.println("Consonants: " + consonants);
+
+    }
+
+}
+
+Explanation: Convert to lowercase, then count alphabetic characters as vowels or consonants.
+
+4. Count the occurrence of each character in a string.
+
+Answer: For input banana, the counts are b=1, a=3, n=2.
+
+import java.util.LinkedHashMap;
+
+import java.util.Map;
+
+ 
+
+public class CharacterFrequency {
+
+    public static void main(String[] args) {
+
+        String str = "banana";
+
+        Map<Character, Integer> count = new LinkedHashMap<>();
+
+ 
+
+        for (int i = 0; i < str.length(); i++) {
+
+            char ch = str.charAt(i);
+
+            if (count.containsKey(ch)) {
+
+                count.put(ch, count.get(ch) + 1);
+
+            } else {
+
+                count.put(ch, 1);
+
+            }
+
+        }
+
+ 
+
+        for (Map.Entry<Character, Integer> entry : count.entrySet()) {
+
+            System.out.println(entry.getKey() + " = " + entry.getValue());
+
+        }
+
+    }
+
+}
+
+Explanation: A map stores each character as a key and its frequency as the value.
+
+5. Find duplicate characters in a string.
+
+Answer: For input programming, print characters that occur more than once.
+
+public class DuplicateCharacters {
+
+    public static void main(String[] args) {
+
+        String str = "programming";
+
+ 
+
+        for (int i = 0; i < str.length(); i++) {
+
+            char ch = str.charAt(i);
+
+            boolean alreadyChecked = false;
+
+ 
+
+            for (int k = 0; k < i; k++) {
+
+                if (str.charAt(k) == ch) {
+
+                    alreadyChecked = true;
+
+                    break;
+
+                }
+
+            }
+
+ 
+
+            if (!alreadyChecked) {
+
+                int count = 0;
+
+                for (int j = 0; j < str.length(); j++) {
+
+                    if (str.charAt(j) == ch) {
+
+                        count++;
+
+                    }
+
+                }
+
+ 
+
+                if (count > 1) {
+
+                    System.out.println(ch + " = " + count);
+
+                }
+
+            }
+
+        }
+
+    }
+
+}
+
+Explanation: The first loop avoids printing the same duplicate character more than once; the second counts it.
+
+6. Remove duplicate characters from a string while keeping the first occurrence.
+
+Answer: For input programming, print progamin.
+
+public class RemoveDuplicateCharacters {
+
+    public static void main(String[] args) {
+
+        String str = "programming";
+
+        String result = "";
+
+ 
+
+        for (int i = 0; i < str.length(); i++) {
+
+            char ch = str.charAt(i);
+
+            boolean found = false;
+
+ 
+
+            for (int j = 0; j < result.length(); j++) {
+
+                if (result.charAt(j) == ch) {
+
+                    found = true;
+
+                    break;
+
+                }
+
+            }
+
+ 
+
+            if (!found) {
+
+                result = result + ch;
+
+            }
+
+        }
+
+ 
+
+        System.out.println(result);
+
+    }
+
+}
+
+Explanation: Add a character only if it is not already present in the result.
+
+7. Find the first non-repeated character in a string.
+
+Answer: For input swiss, the first non-repeated character is w.
+
+public class FirstNonRepeatedCharacter {
+
+    public static void main(String[] args) {
+
+        String str = "swiss";
+
+        boolean found = false;
+
+ 
+
+        for (int i = 0; i < str.length(); i++) {
+
+            int count = 0;
+
+ 
+
+            for (int j = 0; j < str.length(); j++) {
+
+                if (str.charAt(i) == str.charAt(j)) {
+
+                    count++;
+
+                }
+
+            }
+
+ 
+
+            if (count == 1) {
+
+                System.out.println(str.charAt(i));
+
+                found = true;
+
+                break;
+
+            }
+
+        }
+
+ 
+
+        if (!found) {
+
+            System.out.println("No non-repeated character");
+
+        }
+
+    }
+
+}
+
+Explanation: Count each character and print the first one whose count is exactly one.
+
+8. Check whether two strings are anagrams.
+
+Answer: For listen and silent, the output is Anagram.
+
+import java.util.Arrays;
+
+ 
+
+public class AnagramCheck {
+
+    public static void main(String[] args) {
+
+        String first = "listen";
+
+        String second = "silent";
+
+ 
+
+        char[] a = first.toLowerCase().toCharArray();
+
+        char[] b = second.toLowerCase().toCharArray();
+
+ 
+
+        Arrays.sort(a);
+
+        Arrays.sort(b);
+
+ 
+
+        if (Arrays.equals(a, b)) {
+
+            System.out.println("Anagram");
+
+        } else {
+
+            System.out.println("Not Anagram");
+
+        }
+
+    }
+
+}
+
+Explanation: Anagrams contain the same characters with the same frequencies. This solution uses sorting.
+
+9. Check whether a number is prime.
+
+Answer: For input 17, the output is Prime.
+
+public class PrimeNumber {
+
+    public static void main(String[] args) {
+
+        int num = 17;
+
+        boolean isPrime = true;
+
+ 
+
+        if (num <= 1) {
+
+            isPrime = false;
+
+        } else {
+
+            for (int i = 2; i <= num / 2; i++) {
+
+                if (num % i == 0) {
+
+                    isPrime = false;
+
+                    break;
+
+                }
+
+            }
+
+        }
+
+ 
+
+        if (isPrime) {
+
+            System.out.println("Prime");
+
+        } else {
+
+            System.out.println("Not Prime");
+
+        }
+
+    }
+
+}
+
+Explanation: A prime number has exactly two positive factors: 1 and itself. Numbers less than or equal to 1 are not prime.
+
+10. Find the factorial of a number.
+
+Answer: For input 5, the output is 120.
+
+public class Factorial {
+
+    public static void main(String[] args) {
+
+        int num = 5;
+
+        long factorial = 1;
+
+ 
+
+        for (int i = 1; i <= num; i++) {
+
+            factorial = factorial * i;
+
+        }
+
+ 
+
+        System.out.println(factorial);
+
+    }
+
+}
+
+Explanation: Factorial is the product of all integers from 1 to the given number. 0! is also 1.
+
+11. Print the Fibonacci series.
+
+Answer: For 7 terms, the output is 0 1 1 2 3 5 8.
+
+public class Fibonacci {
+
+    public static void main(String[] args) {
+
+        int terms = 7;
+
+        int first = 0;
+
+        int second = 1;
+
+ 
+
+        for (int i = 1; i <= terms; i++) {
+
+            System.out.print(first + " ");
+
+            int next = first + second;
+
+            first = second;
+
+            second = next;
+
+        }
+
+    }
+
+}
+
+Explanation: Each new term is the sum of the previous two terms.
+
+12. Reverse a number.
+
+Answer: For input 1234, the output is 4321.
+
+public class ReverseNumber {
+
+    public static void main(String[] args) {
+
+        int num = 1234;
+
+        int reversed = 0;
+
+ 
+
+        while (num != 0) {
+
+            int digit = num % 10;
+
+            reversed = reversed * 10 + digit;
+
+            num = num / 10;
+
+        }
+
+ 
+
+        System.out.println(reversed);
+
+    }
+
+}
+
+Explanation: The remainder gives the last digit. Add it to the reversed number, then remove it from the original number.
+
+13. Check whether a number is a palindrome.
+
+Answer: For input 121, the output is Palindrome.
+
+public class NumberPalindrome {
+
+    public static void main(String[] args) {
+
+        int num = 121;
+
+        int original = num;
+
+        int reversed = 0;
+
+ 
+
+        while (num > 0) {
+
+            int digit = num % 10;
+
+            reversed = reversed * 10 + digit;
+
+            num = num / 10;
+
+        }
+
+ 
+
+        if (original == reversed) {
+
+            System.out.println("Palindrome");
+
+        } else {
+
+            System.out.println("Not Palindrome");
+
+        }
+
+    }
+
+}
+
+Explanation: Keep the original number and compare it with the reversed number.
+
+14. Check whether a number is an Armstrong number.
+
+Answer: For input 153, the output is Armstrong number.
+
+public class ArmstrongNumber {
+
+    public static void main(String[] args) {
+
+        int num = 153;
+
+        int original = num;
+
+        int digits = 0;
+
+        int temp = num;
+
+        int sum = 0;
+
+ 
+
+        while (temp != 0) {
+
+            digits++;
+
+            temp = temp / 10;
+
+        }
+
+ 
+
+        temp = num;
+
+        while (temp != 0) {
+
+            int digit = temp % 10;
+
+            int power = 1;
+
+ 
+
+            for (int i = 1; i <= digits; i++) {
+
+                power = power * digit;
+
+            }
+
+ 
+
+            sum = sum + power;
+
+            temp = temp / 10;
+
+        }
+
+ 
+
+        if (sum == original) {
+
+            System.out.println("Armstrong number");
+
+        } else {
+
+            System.out.println("Not Armstrong number");
+
+        }
+
+    }
+
+}
+
+Explanation: For a three-digit number, add the cube of each digit. The general version raises each digit to the number of digits.
+
+15. Find the sum of digits of a number.
+
+Answer: For input 456, the output is 15.
+
+public class SumOfDigits {
+
+    public static void main(String[] args) {
+
+        int num = 456;
+
+        int sum = 0;
+
+ 
+
+        while (num != 0) {
+
+            int digit = num % 10;
+
+            sum = sum + digit;
+
+            num = num / 10;
+
+        }
+
+ 
+
+        System.out.println(sum);
+
+    }
+
+}
+
+Explanation: Extract each last digit using remainder and add it to the sum.
+
+16. Find the largest and smallest elements in an array.
+
+Answer: For {10, 5, 40, 20}, largest=40 and smallest=5.
+
+public class LargestSmallest {
+
+    public static void main(String[] args) {
+
+        int[] arr = {10, 5, 40, 20};
+
+        int largest = arr[0];
+
+        int smallest = arr[0];
+
+ 
+
+        for (int i = 1; i < arr.length; i++) {
+
+            if (arr[i] > largest) {
+
+                largest = arr[i];
+
+            }
+
+            if (arr[i] < smallest) {
+
+                smallest = arr[i];
+
+            }
+
+        }
+
+ 
+
+        System.out.println("Largest: " + largest);
+
+        System.out.println("Smallest: " + smallest);
+
+    }
+
+}
+
+Explanation: Assume the first element is both largest and smallest, then compare every remaining element.
+
+17. Find the second-largest distinct element in an array.
+
+Answer: For {10, 20, 5, 40, 30}, the output is 30.
+
+public class SecondLargest {
+
+    public static void main(String[] args) {
+
+        int[] arr = {10, 20, 5, 40, 30};
+
+        int largest = Integer.MIN_VALUE;
+
+        int second = Integer.MIN_VALUE;
+
+ 
+
+        for (int i = 0; i < arr.length; i++) {
+
+            if (arr[i] > largest) {
+
+                second = largest;
+
+                largest = arr[i];
+
+            } else if (arr[i] > second && arr[i] != largest) {
+
+                second = arr[i];
+
+            }
+
+        }
+
+ 
+
+        if (second == Integer.MIN_VALUE) {
+
+            System.out.println("No second-largest distinct value");
+
+        } else {
+
+            System.out.println("Second largest: " + second);
+
+        }
+
+    }
+
+}
+
+Explanation: When a new largest value is found, the previous largest becomes second-largest. This version treats duplicates as one distinct value.
+
+18. Sort an array using bubble sort.
+
+Answer: For {5, 2, 8, 1}, the output is 1 2 5 8.
+
+public class BubbleSort {
+
+    public static void main(String[] args) {
+
+        int[] arr = {5, 2, 8, 1};
+
+ 
+
+        for (int i = 0; i < arr.length - 1; i++) {
+
+            for (int j = 0; j < arr.length - 1 - i; j++) {
+
+                if (arr[j] > arr[j + 1]) {
+
+                    int temp = arr[j];
+
+                    arr[j] = arr[j + 1];
+
+                    arr[j + 1] = temp;
+
+                }
+
+            }
+
+        }
+
+ 
+
+        for (int value : arr) {
+
+            System.out.print(value + " ");
+
+        }
+
+    }
+
+}
+
+Explanation: Compare adjacent elements and swap them when they are in the wrong order.
+
+19. Reverse an array.
+
+Answer: For {1, 2, 3, 4}, the output is 4 3 2 1.
+
+public class ReverseArray {
+
+    public static void main(String[] args) {
+
+        int[] arr = {1, 2, 3, 4};
+
+        int left = 0;
+
+        int right = arr.length - 1;
+
+ 
+
+        while (left < right) {
+
+            int temp = arr[left];
+
+            arr[left] = arr[right];
+
+            arr[right] = temp;
+
+            left++;
+
+            right--;
+
+        }
+
+ 
+
+        for (int value : arr) {
+
+            System.out.print(value + " ");
+
+        }
+
+    }
+
+}
+
+Explanation: Swap the first and last elements, then move both pointers toward the centre.
+
+20. Find duplicate elements in an array without using collections.
+
+Answer: For {10, 20, 30, 20, 10}, print 10 and 20 once each.
+
+public class DuplicateArrayElements {
+
+    public static void main(String[] args) {
+
+        int[] arr = {10, 20, 30, 20, 10};
+
+ 
+
+        for (int i = 0; i < arr.length; i++) {
+
+            boolean checked = false;
+
+ 
+
+            for (int k = 0; k < i; k++) {
+
+                if (arr[k] == arr[i]) {
+
+                    checked = true;
+
+                    break;
+
+                }
+
+            }
+
+ 
+
+            if (!checked) {
+
+                int count = 0;
+
+                for (int j = 0; j < arr.length; j++) {
+
+                    if (arr[i] == arr[j]) {
+
+                        count++;
+
+                    }
+
+                }
+
+ 
+
+                if (count > 1) {
+
+                    System.out.println(arr[i]);
+
+                }
+
+            }
+
+        }
+
+    }
+
+}
+
+Explanation: Use nested loops to count occurrences and avoid printing the same duplicate more than once.
+
+21. Move all zeros to the end of an array.
+
+Answer: For {0, 1, 0, 3, 12}, the output is 1 3 12 0 0.
+
+public class MoveZeros {
+
+    public static void main(String[] args) {
+
+        int[] arr = {0, 1, 0, 3, 12};
+
+        int position = 0;
+
+ 
+
+        for (int i = 0; i < arr.length; i++) {
+
+            if (arr[i] != 0) {
+
+                arr[position] = arr[i];
+
+                position++;
+
+            }
+
+        }
+
+ 
+
+        while (position < arr.length) {
+
+            arr[position] = 0;
+
+            position++;
+
+        }
+
+ 
+
+        for (int value : arr) {
+
+            System.out.print(value + " ");
+
+        }
+
+    }
+
+}
+
+Explanation: Copy all non-zero values to the front, then fill the remaining positions with zero.
+
+22. Demonstrate class, object and constructor using Employee.
+
+Answer: Create an Employee object and display its details.
+
+class Employee {
+
+    int id;
+
+    String name;
+
+    double salary;
+
+ 
+
+    Employee(int id, String name, double salary) {
+
+        this.id = id;
+
+        this.name = name;
+
+        this.salary = salary;
+
+    }
+
+ 
+
+    void display() {
+
+        System.out.println(id + " " + name + " " + salary);
+
+    }
+
+}
+
+ 
+
+public class EmployeeDemo {
+
+    public static void main(String[] args) {
+
+        Employee emp = new Employee(101, "Meghna", 25000);
+
+        emp.display();
+
+    }
+
+}
+
+Explanation: Employee is a class, emp is an object, and the constructor initializes its fields. this refers to the current object.
+
+23. Demonstrate inheritance.
+
+Answer: Create a child class that inherits a method from a parent class.
+
+class Animal {
+
+    void eat() {
+
+        System.out.println("Animal eats");
+
+    }
+
+}
+
+ 
+
+class Dog extends Animal {
+
+    void bark() {
+
+        System.out.println("Dog barks");
+
+    }
+
+}
+
+ 
+
+public class InheritanceDemo {
+
+    public static void main(String[] args) {
+
+        Dog dog = new Dog();
+
+        dog.eat();
+
+        dog.bark();
+
+    }
+
+}
+
+Explanation: Dog extends Animal, so Dog inherits the accessible eat() method.
+
+24. Demonstrate method overloading.
+
+Answer: Create multiple add() methods with different parameter lists.
+
+public class MethodOverloading {
+
+    int add(int a, int b) {
+
+        return a + b;
+
+    }
+
+ 
+
+    int add(int a, int b, int c) {
+
+        return a + b + c;
+
+    }
+
+ 
+
+    double add(double a, double b) {
+
+        return a + b;
+
+    }
+
+ 
+
+    public static void main(String[] args) {
+
+        MethodOverloading obj = new MethodOverloading();
+
+        System.out.println(obj.add(10, 20));
+
+        System.out.println(obj.add(10, 20, 30));
+
+        System.out.println(obj.add(2.5, 3.5));
+
+    }
+
+}
+
+Explanation: Overloading means same method name with different parameter lists. Return type alone cannot distinguish overloaded methods.
+
+25. Demonstrate method overriding.
+
+Answer: Override a parent method in a child class.
+
+class Parent {
+
+    void show() {
+
+        System.out.println("Parent show()");
+
+    }
+
+}
+
+ 
+
+class Child extends Parent {
+
+    @Override
+
+    void show() {
+
+        System.out.println("Child show()");
+
+    }
+
+}
+
+ 
+
+public class MethodOverriding {
+
+    public static void main(String[] args) {
+
+        Parent obj = new Child();
+
+        obj.show();
+
+    }
+
+}
+
+Explanation: The child provides its own implementation. The method selected at runtime depends on the actual object.
+
+26. Demonstrate an interface.
+
+Answer: Create a class that implements an interface.
+
+interface Payment {
+
+    void pay(double amount);
+
+}
+
+ 
+
+class UpiPayment implements Payment {
+
+    public void pay(double amount) {
+
+        System.out.println("Paid: " + amount);
+
+    }
+
+}
+
+ 
+
+public class InterfaceDemo {
+
+    public static void main(String[] args) {
+
+        Payment payment = new UpiPayment();
+
+        payment.pay(500);
+
+    }
+
+}
+
+Explanation: An interface defines a contract. The implementing class supplies the method body.
+
+27. Use HashSet to print duplicate numbers.
+
+Answer: For {10, 20, 30, 20, 40, 10}, print 20 and 10.
+
+import java.util.HashSet;
+
+ 
+
+public class DuplicateUsingHashSet {
+
+    public static void main(String[] args) {
+
+        int[] arr = {10, 20, 30, 20, 40, 10};
+
+        HashSet<Integer> seen = new HashSet<>();
+
+ 
+
+        for (int num : arr) {
+
+            if (!seen.add(num)) {
+
+                System.out.println("Duplicate: " + num);
+
+            }
+
+        }
+
+    }
+
+}
+
+Explanation: HashSet.add() returns false when the value is already present.
+
+28. Store employee IDs and names using HashMap.
+
+Answer: Store two employees and print all key-value pairs.
+
+import java.util.HashMap;
+
+import java.util.Map;
+
+ 
+
+public class HashMapDemo {
+
+    public static void main(String[] args) {
+
+        Map<Integer, String> employees = new HashMap<>();
+
+        employees.put(101, "Arun");
+
+        employees.put(102, "Meera");
+
+ 
+
+        for (Map.Entry<Integer, String> entry : employees.entrySet()) {
+
+            System.out.println(entry.getKey() + " : " + entry.getValue());
+
+        }
+
+    }
+
+}
+
+Explanation: HashMap stores key-value pairs. Keys must be unique.
+
+29. Sort Employee objects by salary using Comparator.
+
+Answer: Sort employees from lowest salary to highest salary.
+
+import java.util.ArrayList;
+
+import java.util.Comparator;
+
+import java.util.List;
+
+ 
+
+class Staff {
+
+    int id;
+
+    String name;
+
+    double salary;
+
+ 
+
+    Staff(int id, String name, double salary) {
+
+        this.id = id;
+
+        this.name = name;
+
+        this.salary = salary;
+
+    }
+
+}
+
+ 
+
+public class SortEmployees {
+
+    public static void main(String[] args) {
+
+        List<Staff> list = new ArrayList<>();
+
+        list.add(new Staff(1, "Arun", 40000));
+
+        list.add(new Staff(2, "Meera", 30000));
+
+        list.add(new Staff(3, "Rahul", 50000));
+
+ 
+
+        list.sort(Comparator.comparingDouble(e -> e.salary));
+
+ 
+
+        for (Staff e : list) {
+
+            System.out.println(e.name + " " + e.salary);
+
+        }
+
+    }
+
+}
+
+Explanation: Comparator defines an external sorting rule. Use comparingDouble for a double field.
+
+30. Display all employees from an Employee table.
+
+Answer: Return every column and row.
+
+SELECT * FROM employee;
+
+31. Find employees whose salary is greater than 35000.
+
+Answer: Filter rows using WHERE.
+
+SELECT * FROM employee
+
+WHERE salary > 35000;
+
+32. Find the highest salary.
+
+Answer: Use MAX().
+
+SELECT MAX(salary) AS highest_salary
+
+FROM employee;
+
+33. Find the second-highest distinct salary.
+
+Answer: Use a subquery.
+
+SELECT MAX(salary) AS second_highest_salary
+
+FROM employee
+
+WHERE salary < (SELECT MAX(salary) FROM employee);
+
+34. Find employees working in the IT department.
+
+Answer: Filter by department.
+
+SELECT * FROM employee
+
+WHERE department = 'IT';
+
+35. Count employees in each department.
+
+Answer: Group rows by department.
+
+SELECT department, COUNT(*) AS employee_count
+
+FROM employee
+
+GROUP BY department;
+
+36. Find the average salary.
+
+Answer: Use AVG().
+
+SELECT AVG(salary) AS average_salary
+
+FROM employee;
+
+37. Display employees in descending order of salary.
+
+Answer: Use ORDER BY.
+
+SELECT * FROM employee
+
+ORDER BY salary DESC;
+
+38. Find duplicate employee names.
+
+Answer: Group by name and filter groups with more than one row.
+
+SELECT name, COUNT(*) AS name_count
+
+FROM employee
+
+GROUP BY name
+
+HAVING COUNT(*) > 1;
+
+39. Update the salary of the employee whose id is 2.
+
+Answer: Use UPDATE with a WHERE condition.
+
+UPDATE employee
+
+SET salary = 50000
+
+WHERE id = 2;
+
+40. Join Employee and Department to display employee names and department names.
+
+Answer: Use INNER JOIN.
+
+SELECT e.name, d.dept_name
+
+FROM employee e
+
+INNER JOIN department d
+
+    ON e.dept_id = d.dept_id;
+
+41. Find departments that have no employees.
+
+Answer: Use LEFT JOIN and test for NULL.
+
+SELECT d.dept_id, d.dept_name
+
+FROM department d
+
+LEFT JOIN employee e
+
+    ON d.dept_id = e.dept_id
+
+WHERE e.id IS NULL;
+
+42. Find employees whose salary is greater than the overall average salary.
+
+Answer: Use a scalar subquery.
+
+SELECT * FROM employee
+
+WHERE salary > (SELECT AVG(salary) FROM employee);
+
+43. Find the highest salary in each department.
+
+Answer: Use GROUP BY and MAX().
+
+SELECT department, MAX(salary) AS highest_salary
+
+FROM employee
+
+GROUP BY department;
+
+44. Create a Spring Boot Product REST API – Entity class.
+
+Answer: Create the Product entity. Add validation constraints for name, price and stock quantity.
+
+import jakarta.persistence.*;
+
+import jakarta.validation.constraints.NotBlank;
+
+import jakarta.validation.constraints.Positive;
+
+import jakarta.validation.constraints.PositiveOrZero;
+
+ 
+
+@Entity
+
+@Table(name = "products")
+
+public class Product {
+
+    @Id
+
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+
+    private Long id;
+
+ 
+
+    @NotBlank
+
+    private String name;
+
+ 
+
+    @Positive
+
+    private double price;
+
+ 
+
+    @NotBlank
+
+    private String category;
+
+ 
+
+    @PositiveOrZero
+
+    private int stockQuantity;
+
+ 
+
+    public Product() {}
+
+ 
+
+    public Long getId() { return id; }
+
+    public void setId(Long id) { this.id = id; }
+
+ 
+
+    public String getName() { return name; }
+
+    public void setName(String name) { this.name = name; }
+
+ 
+
+    public double getPrice() { return price; }
+
+    public void setPrice(double price) { this.price = price; }
+
+ 
+
+    public String getCategory() { return category; }
+
+    public void setCategory(String category) { this.category = category; }
+
+ 
+
+    public int getStockQuantity() { return stockQuantity; }
+
+    public void setStockQuantity(int stockQuantity) {
+
+        this.stockQuantity = stockQuantity;
+
+    }
+
+}
+
+Explanation: The entity maps to the products table. If using Spring Boot 2, the validation imports may use javax.validation instead of jakarta.validation.
+
+45. Create the ProductRepository.
+
+Answer: Extend JpaRepository to get standard CRUD methods.
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.List;
+
+ 
+
+public interface ProductRepository extends JpaRepository<Product, Long> {
+
+    List<Product> findByCategoryIgnoreCase(String category);
+
+}
+
+Explanation: JpaRepository provides save(), findAll(), findById(), deleteById() and more. Spring Data derives the category query from the method name.
+
+46. Create the ProductService with business logic.
+
+Answer: Use constructor injection and handle a product that does not exist.
+
+import org.springframework.http.HttpStatus;
+
+import org.springframework.stereotype.Service;
+
+import org.springframework.web.server.ResponseStatusException;
+
+import java.util.List;
+
+ 
+
+@Service
+
+public class ProductService {
+
+    private final ProductRepository repository;
+
+ 
+
+    public ProductService(ProductRepository repository) {
+
+        this.repository = repository;
+
+    }
+
+ 
+
+    public List<Product> getAllProducts() {
+
+        return repository.findAll();
+
+    }
+
+ 
+
+    public Product getProductById(Long id) {
+
+        return repository.findById(id)
+
+            .orElseThrow(() -> new ResponseStatusException(
+
+                HttpStatus.NOT_FOUND, "Product not found"));
+
+    }
+
+ 
+
+    public Product createProduct(Product product) {
+
+        product.setId(null);
+
+        return repository.save(product);
+
+    }
+
+ 
+
+    public Product updateProduct(Long id, Product updated) {
+
+        Product existing = getProductById(id);
+
+        existing.setName(updated.getName());
+
+        existing.setPrice(updated.getPrice());
+
+        existing.setCategory(updated.getCategory());
+
+        existing.setStockQuantity(updated.getStockQuantity());
+
+        return repository.save(existing);
+
+    }
+
+ 
+
+    public Product updateStock(Long id, int quantity) {
+
+        Product existing = getProductById(id);
+
+        if (quantity < 0) {
+
+            throw new ResponseStatusException(
+
+                HttpStatus.BAD_REQUEST, "Stock cannot be negative");
+
+        }
+
+        existing.setStockQuantity(quantity);
+
+        return repository.save(existing);
+
+    }
+
+ 
+
+    public void deleteProduct(Long id) {
+
+        Product existing = getProductById(id);
+
+        repository.delete(existing);
+
+    }
+
+ 
+
+    public List<Product> getByCategory(String category) {
+
+        return repository.findByCategoryIgnoreCase(category);
+
+    }
+
+}
+
+Explanation: The service layer contains business rules. Constructor injection makes the dependency explicit and easier to test.
+
+47. Create the ProductController with REST endpoints.
+
+Answer: Expose CRUD endpoints and validate incoming request bodies.
+
+import jakarta.validation.Valid;
+
+import org.springframework.http.HttpStatus;
+
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+ 
+
+@RestController
+
+@RequestMapping("/api/products")
+
+public class ProductController {
+
+    private final ProductService service;
+
+ 
+
+    public ProductController(ProductService service) {
+
+        this.service = service;
+
+    }
+
+ 
+
+    @GetMapping
+
+    public List<Product> getAll() {
+
+        return service.getAllProducts();
+
+    }
+
+ 
+
+    @GetMapping("/{id}")
+
+    public Product getById(@PathVariable Long id) {
+
+        return service.getProductById(id);
+
+    }
+
+ 
+
+    @PostMapping
+
+    @ResponseStatus(HttpStatus.CREATED)
+
+    public Product create(@Valid @RequestBody Product product) {
+
+        return service.createProduct(product);
+
+    }
+
+ 
+
+    @PutMapping("/{id}")
+
+    public Product update(@PathVariable Long id,
+
+                          @Valid @RequestBody Product product) {
+
+        return service.updateProduct(id, product);
+
+    }
+
+ 
+
+    @PutMapping("/{id}/stock")
+
+    public Product updateStock(@PathVariable Long id,
+
+                               @RequestParam int quantity) {
+
+        return service.updateStock(id, quantity);
+
+    }
+
+ 
+
+    @DeleteMapping("/{id}")
+
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+
+    public void delete(@PathVariable Long id) {
+
+        service.deleteProduct(id);
+
+    }
+
+ 
+
+    @GetMapping("/category/{category}")
+
+    public List<Product> byCategory(@PathVariable String category) {
+
+        return service.getByCategory(category);
+
+    }
+
+}
+
+Explanation: GET reads data, POST creates, PUT updates, and DELETE removes. @RequestBody reads JSON, while @PathVariable reads a value from the URL.
+
+48. Configure a PostgreSQL database in application.properties.
+
+Answer: Replace the database name, username and password with your local values.
+
+spring.datasource.url=jdbc:postgresql://localhost:5432/product_db
+
+spring.datasource.username=postgres
+
+spring.datasource.password=your_password
+
+ 
+
+spring.jpa.hibernate.ddl-auto=update
+
+spring.jpa.show-sql=true
+
+spring.jpa.properties.hibernate.format_sql=true
+
+ 
+
+server.port=8080
+
+Explanation: Add the PostgreSQL JDBC driver and Spring Data JPA dependencies. For production, manage schema changes with migrations rather than relying on ddl-auto=update.
+
+49. Create a global exception handler using @RestControllerAdvice.
+
+Answer: Return a consistent response when an entity is not found or validation fails.
+
+import org.springframework.http.HttpStatus;
+
+import org.springframework.http.ResponseEntity;
+
+import org.springframework.web.bind.annotation.*;
+
+import org.springframework.web.bind.MethodArgumentNotValidException;
+
+import java.util.Map;
+
+ 
+
+@RestControllerAdvice
+
+public class GlobalExceptionHandler {
+
+ 
+
+    @ExceptionHandler(ResponseStatusException.class)
+
+    public ResponseEntity<Map<String, String>> handleStatus(
+
+            ResponseStatusException ex) {
+
+        return ResponseEntity.status(ex.getStatusCode())
+
+            .body(Map.of("error", ex.getReason() == null
+
+                ? "Request failed" : ex.getReason()));
+
+    }
+
+ 
+
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+
+    public ResponseEntity<Map<String, String>> handleValidation(
+
+            MethodArgumentNotValidException ex) {
+
+        String message = ex.getBindingResult()
+
+            .getFieldErrors().isEmpty()
+
+            ? "Invalid request"
+
+            : ex.getBindingResult().getFieldErrors().get(0).getDefaultMessage();
+
+ 
+
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+
+            .body(Map.of("error", message == null
+
+                ? "Invalid request" : message));
+
+    }
+
+}
+
+Explanation: A global handler centralizes error responses. Map.of() requires Java 9 or later.
+
+50. Implement pagination in a Spring Boot service.
+
+Answer: Return a page of products, for example 10 records per page.
+
+import org.springframework.data.domain.Page;
+
+import org.springframework.data.domain.PageRequest;
+
+import org.springframework.data.domain.Pageable;
+
+ 
+
+public Page<Product> getProducts(int page, int size) {
+
+    Pageable pageable = PageRequest.of(page, size);
+
+    return repository.findAll(pageable);
+
+}
+
+ 
+
+// Controller endpoint example:
+
+@GetMapping("/paged")
+
+public Page<Product> getPaged(
+
+        @RequestParam(defaultValue = "0") int page,
+
+        @RequestParam(defaultValue = "10") int size) {
+
+    return service.getProducts(page, size);
+
+}
+
+Explanation: Page numbers are zero-based. Validate page and size in a real application so negative values or unreasonably large page sizes are rejected.
+
+51. Create an Employee entity and find employees by department.
+
+Answer: Define a repository derived query method.
+
+@Entity
+
+public class Employee {
+
+    @Id
+
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+
+    private Long id;
+
+ 
+
+    private String name;
+
+    private String department;
+
+    private double salary;
+
+ 
+
+    public Employee() {}
+
+ 
+
+    // Add getters and setters for all fields.
+
+}
+
+ 
+
+public interface EmployeeRepository
+
+        extends JpaRepository<Employee, Long> {
+
+    List<Employee> findByDepartmentIgnoreCase(String department);
+
+    List<Employee> findBySalaryGreaterThan(double salary);
+
+}
+
+Explanation: Spring Data JPA derives SQL from repository method names. Ensure the entity has getters and setters, or use Lombok with the required dependency.
+
+52. Test the Product API using Postman.
+
+Answer: Use these example requests after starting the Spring Boot application.
+
+POST http://localhost:8080/api/products
+
+Content-Type: application/json
+
+ 
+
+{
+
+  "name": "Keyboard",
+
+  "price": 1200,
+
+  "category": "Accessories",
+
+  "stockQuantity": 15
+
+}
+
+ 
+
+GET    http://localhost:8080/api/products
+
+GET    http://localhost:8080/api/products/1
+
+GET    http://localhost:8080/api/products/category/Accessories
+
+PUT    http://localhost:8080/api/products/1/stock?quantity=25
+
+DELETE http://localhost:8080/api/products/1
+
+Explanation: Expected status codes: POST 201 Created, successful GET/PUT 200 OK, successful DELETE 204 No Content, missing product 404 Not Found, invalid request 400 Bad Request.
+
+
+
+OOP: Encapsulation, inheritance, polymorphism, abstraction; class vs object; constructor; overloading vs overriding; interface vs abstract class.
+
+Collections: List, Set and Map; ArrayList vs LinkedList; HashMap vs Hashtable; HashSet; Iterator; Comparable vs Comparator.
+
+Spring Boot: @SpringBootApplication, @RestController, @Service, @Repository, @Entity, @Id, @GeneratedValue, @Autowired, @RequestBody, @PathVariable, @RequestParam, @Valid.
+
+JPA and Hibernate: JpaRepository, findAll(), findById(), save(), deleteById(), derived query methods, entity relationships, lazy vs eager loading.
+
+Database: Primary key, foreign key, unique, not null, joins, group by, having, indexes, normalization, transactions and ACID.
+
+HTTP: 200 OK, 201 Created, 204 No Content, 400 Bad Request, 401 Unauthorized, 403 Forbidden, 404 Not Found, 500 Internal Server Error.
+
+Tools: Git status/add/commit/push/pull/branch/merge; Maven lifecycle; application logs; Postman; basic Docker commands.
+
+Note: These are practice examples. Adapt package declarations, imports, dependency versions and database credentials to your project. For a real project, add tests, DTOs, stronger validation, and secure configuration
